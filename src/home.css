@@ -1,0 +1,6 @@
+/* Link to the "Build your own" page from the home page. */
+.nav nav a.nav-build { color: var(--accent); }
+.nav nav a.nav-build:hover { background: rgba(124,247,255,0.1); }
+.foot-build { color: var(--fg); transition: color var(--dur-fast); }
+.foot-build:hover { color: var(--accent); }
+@media (max-width: 520px) { .nav nav a:not(.nav-build) { display: none; } }
