@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Danno Mayer</title>
+  <meta name="description" content="Danno Mayer, founding engineer at Pulse Security AI. Agentic systems, security, and open-source agent tooling.">
+  <meta name="theme-color" content="#07070a">
+  <meta property="og:title" content="Danno Mayer">
+  <meta property="og:description" content="Founding engineer at Pulse Security AI, building agentic systems for security teams.">
+  <meta property="og:image" content="https://danno.fyi/danno.webp">
+  <meta property="og:url" content="https://danno.fyi">
+  <link rel="preload" as="image" href="/danno.webp" type="image/webp">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/home.css">
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#top" class="logo" aria-label="Danno, back to top">
+      <svg viewBox="0 0 40 40" width="26" height="26"><path d="M8 32V8h9a12 12 0 0 1 0 24H8Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="31" cy="31" r="3" fill="var(--accent)"/></svg>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#now">Now</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+      <a href="/build" class="nav-build">Build yours</a>
+    </nav>
+    <button class="kbar-trigger" type="button" aria-haspopup="dialog" aria-controls="kbar" aria-label="Open command menu">
+      <kbd>⌘</kbd><kbd>K</kbd>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow mono"><span class="live"><span></span></span> Seattle / NYC <span class="sep">·</span> Building at Pulse Security AI</p>
+      <h1 id="hero-title" class="hero-title"><span class="split">Danno Mayer</span></h1>
+      <p class="lede mono"><span class="prompt">❯</span> founding engineer @ pulse security ai<span class="caret" aria-hidden="true"></span></p>
+      <div class="badges">
+        <a class="badge" href="https://pulsesecurity.ai" target="_blank" rel="noopener"><span class="dot" style="--c: var(--accent-3)"></span>Pulse Security AI</a>
+        <a class="badge" href="https://github.com/dannomayernotabot" target="_blank" rel="noopener"><span class="dot" style="--c: var(--accent)"></span>GitHub</a>
+        <a class="badge" href="https://www.linkedin.com/in/dvmayer/" target="_blank" rel="noopener"><span class="dot" style="--c: var(--accent-2)"></span>LinkedIn</a>
+      </div>
+    </section>
+
+    <section id="now" class="section" aria-labelledby="now-title">
+      <h2 id="now-title" class="section-title mono"><span class="spark">✦</span> Now</h2>
+      <div class="about">
+        <figure class="portrait">
+          <img src="/danno.webp" alt="Danno Mayer" width="480" height="480" loading="lazy" decoding="async">
+        </figure>
+        <div class="terminal" role="img" aria-label="Terminal: whoami, what I'm working on now, and my career log">
+          <div class="term-bar"><i></i><i></i><i></i><span class="mono">danno@pulse: ~</span></div>
+          <div class="term-body mono" aria-hidden="true">
+            <p class="cmd"><span class="ps">❯</span> <span data-type>whoami</span></p>
+            <p class="out"><b>danno mayer</b> <span class="dim">·  founding engineer @ pulse security ai</span></p>
+            <p class="cmd"><span class="ps">❯</span> <span data-type>cat now.md</span></p>
+            <p class="out"><span class="key">building </span> agents that run security programs</p>
+            <p class="out"><span class="key">shipping </span> pull requests to humanlayer and gas town</p>
+            <p class="out"><span class="key">exploring</span> multi-agent workflows and agent memory</p>
+            <p class="cmd"><span class="ps">❯</span> <span data-type>git log --oneline career</span></p>
+            <p class="out"><span class="yr">2025</span> pulse security ai <span class="dim">· founding engineer, agentic systems</span></p>
+            <p class="out"><span class="yr">2020</span> google threat intel <span class="dim">· respond → mandiant → google</span></p>
+            <p class="cmd last"><span class="ps">❯</span> <span class="caret"></span></p>
+          </div>
+        </div>
+      </div>
+      <p class="bio">I lead agentic system development at <a href="https://pulsesecurity.ai" target="_blank" rel="noopener">Pulse Security AI</a>. Before that I spent five years in security engineering at Respond Software, Mandiant and Google, building the Google Threat Intelligence platform. Santa Clara University alum, splitting time between Seattle and New York.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="card-glow"></span>
+          <p class="mono label">Building</p>
+          <h3>Agents that run security programs</h3>
+          <p>At Pulse, security teams and AI agents work side by side: running procedures, capturing decisions and keeping the program's status ready for the board.</p>
+        </article>
+        <article class="card">
+          <span class="card-glow"></span>
+          <p class="mono label">Contributing</p>
+          <h3>Open-source agent tooling</h3>
+          <p>Pull requests to HumanLayer this month, plus bug reports for destructive_command_guard, a safety net for coding agents.</p>
+        </article>
+        <article class="card">
+          <span class="card-glow"></span>
+          <p class="mono label">Into</p>
+          <h3>Multi-agent workflows</h3>
+          <p>Contributing to Gas Town, a multi-agent workspace manager, and trying memory tools like Beads.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-title">
+      <h2 id="work-title" class="section-title mono"><span class="spark">✦</span> Work</h2>
+      <ol class="work-list">
+        <li class="work-item">
+          <a href="https://pulsesecurity.ai" class="work-link" target="_blank" rel="noopener">
+            <span class="mono idx">01</span>
+            <span class="work-main"><span class="work-name">Pulse Security AI</span><span class="work-desc">Founding engineer, leading agentic system development</span></span>
+            <span class="work-tag mono">2025 – now</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="work-item">
+          <a href="https://www.linkedin.com/in/dvmayer/" class="work-link" target="_blank" rel="noopener">
+            <span class="mono idx">02</span>
+            <span class="work-main"><span class="work-name">Google Threat Intelligence</span><span class="work-desc">Security engineering across Respond Software, Mandiant and Google</span></span>
+            <span class="work-tag mono">2020 – 2025</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="work-item">
+          <a href="https://github.com/humanlayer/humanlayer/pulls?q=is%3Apr+author%3Adannomayernotabot" class="work-link" target="_blank" rel="noopener">
+            <span class="mono idx">03</span>
+            <span class="work-main"><span class="work-name">HumanLayer</span><span class="work-desc">Open source</span></span>
+            <span class="work-tag mono">Dec 2026</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="work-item">
+          <a href="https://github.com/gastownhall/gastown/pulls?q=is%3Apr+author%3Adannomayernotabot" class="work-link" target="_blank" rel="noopener">
+            <span class="mono idx">04</span>
+            <span class="work-main"><span class="work-name">Gas Town</span><span class="work-desc">Open source · 14 merged PRs</span></span>
+            <span class="work-tag mono">2026</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ol>
+
+      <h2 class="section-title mono stack-title"><span class="spark">✦</span> Stack</h2>
+      <ul class="chips mono">
+        <li style="--c: var(--accent)">TypeScript</li>
+        <li style="--c: var(--accent)">Go</li>
+        <li style="--c: var(--accent)">Python</li>
+        <li style="--c: var(--accent-2)">Agentic systems</li>
+        <li style="--c: var(--accent-3)">Security programs</li>
+        <li style="--c: var(--accent-3)">Threat intelligence</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="section-title mono"><span class="spark">✦</span> Contact</h2>
+      <p class="contact-line">Say hi, I read everything.</p>
+      <div class="contact-links">
+        <a class="pill" href="https://github.com/dannomayernotabot" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="pill" href="#contact" data-mail="danno.mayer|gmail.com">Email ↗</a>
+        <a class="pill" href="https://www.linkedin.com/in/dvmayer/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>© <span id="year"></span> Danno Mayer</span>
+    <a href="/build" class="foot-build">Like this site? Build your own ↗</a>
+    <span>Press <kbd>⌘</kbd><kbd>K</kbd> to get around</span>
+  </footer>
+
+  <div id="kbar" class="kbar" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
+    <div class="kbar-backdrop" data-close></div>
+    <div class="kbar-panel">
+      <input class="kbar-input" type="text" placeholder="Type a command or search…" aria-label="Search commands" autocomplete="off" spellcheck="false">
+      <ul class="kbar-list" role="listbox"></ul>
+      <p class="kbar-foot mono"><span>↑↓ to move</span><span>↵ to open</span><span>esc to close</span></p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
