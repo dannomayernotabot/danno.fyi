@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Build your own site · danno.fyi</title>
+  <meta name="description" content="Like danno.fyi? Hand one prompt to Claude or Codex and it builds you your own site and puts it on the internet. It sets everything up for you. Free.">
+  <meta name="theme-color" content="#07070a">
+  <meta property="og:title" content="Build your own site">
+  <meta property="og:description" content="Hand one prompt to Claude or Codex. It asks about you, builds your site, sets up everything it needs and puts it on the internet. Free.">
+  <meta property="og:url" content="https://danno.fyi/build">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="build-page">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="/" class="logo" aria-label="Back to danno.fyi">
+      <svg viewBox="0 0 40 40" width="26" height="26"><path d="M8 32V8h9a12 12 0 0 1 0 24H8Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="31" cy="31" r="3" fill="var(--accent)"/></svg>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#how">How</a>
+      <a href="#need">Setup</a>
+      <a href="#looks">Looks</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="nav-copy" type="button" data-copy>Copy prompt</button>
+  </header>
+
+  <main id="top">
+    <section class="hero build-hero" aria-labelledby="hero-title">
+      <p class="eyebrow mono" data-reveal><span class="live"><span></span></span> Free <span class="sep">·</span> about ten minutes <span class="sep">·</span> works with Claude or Codex</p>
+      <h1 id="hero-title" class="hero-title" data-reveal>Build your own.</h1>
+      <p class="lede mono" data-reveal><span class="prompt">❯</span> like this site? hand one prompt to your claude and it makes you one<span class="caret" aria-hidden="true"></span></p>
+      <div class="cta" data-reveal>
+        <button class="copy-big" type="button" data-copy>
+          <span class="copy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+          <span class="copy-label">Copy the prompt</span>
+        </button>
+        <a class="pill ghost" href="#prompt">Read it first</a>
+      </div>
+      <p class="cta-note" data-reveal>Then paste it into <b>Claude</b> or <b>Codex</b>. That's it. It does the rest, accounts and all.</p>
+    </section>
+
+    <section id="how" class="section" aria-labelledby="how-title">
+      <h2 id="how-title" class="section-title mono" data-reveal><span class="spark">✦</span> How it works</h2>
+      <ol class="steps">
+        <li class="card step" data-reveal>
+          <span class="card-glow"></span>
+          <span class="mono step-n">01</span>
+          <h3>Copy the prompt</h3>
+          <p>One button. Paste it into Claude or Codex. It tells your agent how to build the site and how to keep you safe while it does.</p>
+        </li>
+        <li class="card step" data-reveal>
+          <span class="card-glow"></span>
+          <span class="mono step-n">02</span>
+          <h3>Answer a few questions</h3>
+          <p>It asks about you, your work and which look you like, one or two at a time. Share your LinkedIn and it drafts the answers for you.</p>
+        </li>
+        <li class="card step" data-reveal>
+          <span class="card-glow"></span>
+          <span class="mono step-n">03</span>
+          <h3>Say "ship it"</h3>
+          <p>You see a preview first. When you like it, your agent sets up what it needs and puts your site on the internet. It's yours to keep.</p>
+        </li>
+      </ol>
+
+      <div class="paste-where" data-reveal>
+        <p class="mono label">Where to paste it</p>
+        <div class="tabs" role="tablist" aria-label="Where to paste the prompt">
+          <button role="tab" aria-selected="true" aria-controls="tab-cc" id="t-cc">Claude Code</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-codex" id="t-codex">Codex</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-app" id="t-app">Claude app</button>
+        </div>
+        <div class="tab-panel" id="tab-cc" role="tabpanel" aria-labelledby="t-cc">
+          <p>Make an empty folder, open a terminal there, run <code>claude</code> and paste. It can do every step, including setting up your accounts.</p>
+        </div>
+        <div class="tab-panel" id="tab-codex" role="tabpanel" aria-labelledby="t-codex" hidden>
+          <p>Open the Codex app or run <code>codex</code> in an empty folder and paste. Let it use the network when it asks, so it can download the template and publish your site.</p>
+        </div>
+        <div class="tab-panel" id="tab-app" role="tabpanel" aria-labelledby="t-app" hidden>
+          <p>In the Claude desktop app, turn on Claude in Chrome or computer use so it can set up your accounts in your browser, then paste. On claude.ai alone it can build and publish with the Vercel connector, but Claude Code or Codex is smoother.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="need" class="section" aria-labelledby="need-title">
+      <h2 id="need-title" class="section-title mono" data-reveal><span class="spark">✦</span> Don't worry about setup</h2>
+      <p class="section-lede big-lede" data-reveal>All you need is Claude or Codex. Hand it the prompt and it does the rest, including making the two free accounts a website needs. You don't need to know what they are, but here's the whole story:</p>
+      <ul class="need-list">
+        <li data-reveal><span class="mono">01</span><div><b>GitHub is where your site's code is stored.</b><p>Think of it as the folder your site lives in. Free.</p></div></li>
+        <li data-reveal><span class="mono">02</span><div><b>Vercel puts that code on the internet for people to see.</b><p>It gives you a link like <code>yourname.vercel.app</code>. Free.</p></div></li>
+        <li data-reveal><span class="mono">03</span><div><b>Your agent sets both up for you.</b><p>It fills in the sign-up forms and asks you for your email and a username as it goes. You only step in to type your password, enter the code they email you, and tick the box that agrees to their terms.</p></div></li>
+        <li data-reveal><span class="mono">04</span><div><b>Optional: your own domain</b><p>Like <code>yourname.com</code>, usually $10 to $20 a year. Your agent can hook it up afterwards, and it asks before buying anything.</p></div></li>
+      </ul>
+    </section>
+
+    <section id="looks" class="section" aria-labelledby="looks-title">
+      <h2 id="looks-title" class="section-title mono" data-reveal><span class="spark">✦</span> Pick a look</h2>
+      <p class="section-lede" data-reveal>Four looks, and each one is a whole different site: its own layout, type and motion. Here's a sample person in each. Click around, they're live.</p>
+      <div class="theme-tabs" role="tablist" aria-label="Looks" data-reveal>
+        <button role="tab" aria-selected="true" data-theme-pick="midnight"><span style="--s1:#7cf7ff;--s2:#a78bfa;--s3:#07070a"></span>Midnight<small>dark, 3D dots, a terminal</small></button>
+        <button role="tab" aria-selected="false" data-theme-pick="paper"><span style="--s1:#d2381f;--s2:#1c1a16;--s3:#f3eee3"></span>Paper<small>a printed magazine</small></button>
+        <button role="tab" aria-selected="false" data-theme-pick="sunset"><span style="--s1:#ffcf3f;--s2:#ff5fa8;--s3:#9d7dff"></span>Sunset<small>playful cards and stickers</small></button>
+        <button role="tab" aria-selected="false" data-theme-pick="retro"><span style="--s1:#39ff7a;--s2:#1f9c4c;--s3:#030703"></span>Retro<small>type commands on a green screen</small></button>
+      </div>
+      <div class="browser" data-reveal>
+        <div class="browser-bar"><i></i><i></i><i></i><span class="mono url">yourname.vercel.app</span><a class="mono open-demo" href="/build/demo/midnight/" target="_blank" rel="noopener">Open ↗</a></div>
+        <iframe class="demo" src="/build/demo/midnight/" title="A sample site made from the template" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <section id="prompt" class="section" aria-labelledby="prompt-title">
+      <h2 id="prompt-title" class="section-title mono" data-reveal><span class="spark">✦</span> The prompt</h2>
+      <div class="terminal prompt-card" data-reveal>
+        <div class="term-bar"><i></i><i></i><i></i><span class="mono">build-my-site.md</span><button class="term-copy mono" type="button" data-copy>Copy</button></div>
+        <pre class="prompt-text" id="prompt-text"><!--build-prompt--></pre>
+      </div>
+      <p class="fine" data-reveal>Plain text, nothing hidden. It points your agent at the <a href="https://github.com/dannomayernotabot/personal-site-starter" target="_blank" rel="noopener">open-source starter</a>, whose playbook it follows.</p>
+    </section>
+
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="section-title mono" data-reveal><span class="spark">✦</span> Questions</h2>
+      <div class="faq">
+        <details data-reveal>
+          <summary>Does it cost anything?</summary>
+          <p>No. The template is free and open source, and GitHub and Vercel's free plans are plenty for a personal site. The only optional cost is a custom domain, and the prompt tells your agent not to buy anything without asking you.</p>
+        </details>
+        <details data-reveal>
+          <summary>Does anyone see my passwords?</summary>
+          <p>No. You type your own password straight into GitHub and Vercel's own pages. The prompt tells your agent never to ask for a password, code or key in the chat, and nothing passes through this site.</p>
+        </details>
+        <details data-reveal>
+          <summary>Why does it need GitHub and Vercel?</summary>
+          <p>GitHub is where your site's code is stored. Vercel takes that code from GitHub and puts it on the internet for people to see. Both are free for a personal site, and your agent sets them up for you.</p>
+        </details>
+        <details data-reveal>
+          <summary>What goes on my site?</summary>
+          <p>Only what you say yes to. If you share your LinkedIn or GitHub, your agent asks first, uses what's already public, and leaves out things like your phone number and address. You see a preview before anything goes live.</p>
+        </details>
+        <details data-reveal>
+          <summary>Can I change it later?</summary>
+          <p>Any time. Ask your agent again ("add my new job", "switch to the Retro look") and it updates the live site for you. Or edit one file, <code>site.config.js</code>, yourself.</p>
+        </details>
+        <details data-reveal>
+          <summary>I don't have an AI agent. Can I still do this?</summary>
+          <p>Yes. This button copies the template into your GitHub and puts it live on Vercel in a couple of clicks. Then you edit <code>site.config.js</code> on GitHub to make it yours.</p>
+          <a class="deploy-btn" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdannomayernotabot%2Fpersonal-site-starter&amp;project-name=my-site&amp;repository-name=my-site" target="_blank" rel="noopener"><svg viewBox="0 0 76 65" width="14" height="12" aria-hidden="true"><path d="M37.5 0 75 65H0z" fill="currentColor"/></svg>Deploy with Vercel</a>
+        </details>
+      </div>
+    </section>
+
+    <section class="section final" aria-label="Copy the prompt">
+      <p class="contact-line" data-reveal>Ready? It's one paste. We'll handle the rest.</p>
+      <button class="copy-big" type="button" data-copy data-reveal>
+        <span class="copy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+        <span class="copy-label">Copy the prompt</span>
+      </button>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>© <span id="year"></span> Danno Mayer</span>
+    <a href="/">← Back to danno.fyi</a>
+  </footer>
+
+  <div class="toast mono" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/build.js"></script>
+</body>
+</html>
